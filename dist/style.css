@@ -158,7 +158,16 @@ dialog>div{display:flex;justify-content:space-between;align-items:center;gap:16p
 dialog>div button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;font-size:13px}
 #large-image{display:block;max-width:100%;height:auto;margin:auto}
 
+.privacy .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:step}
+.privacy .flow li{border-top:2px solid var(--blue);padding-top:16px;counter-increment:step}
+.privacy .flow span{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--blue)}
+.privacy .flow span:before{content:counter(step);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pale);font-variant-numeric:tabular-nums}
+.privacy .flow h3{font-size:17px;letter-spacing:-.02em;margin:10px 0 8px;text-wrap:balance}
+.privacy .flow p{font-size:14px;color:var(--muted)}
+.privacy-note{margin-top:40px;padding:16px 20px;border-radius:var(--radius);background:var(--canvas);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.privacy-note b{display:block;color:var(--ink);margin-bottom:4px}
 @media (max-width:1080px){
+  .privacy .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero .wrap{grid-template-columns:1fr;padding-top:60px}
   .hero-copy{padding-bottom:0}
   .hero-shots{height:420px;margin:0 -32px}
@@ -180,6 +189,7 @@ dialog>div button{border:1px solid var(--line);background:#fff;border-radius:8px
   .section-head{display:block}.section-head>p{margin-top:12px}
 }
 @media (max-width:560px){
+  .privacy .flow{grid-template-columns:1fr}
   .wrap{padding:0 16px}
   h1{font-size:38px}
   h2{font-size:27px}
