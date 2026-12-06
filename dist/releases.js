@@ -22,6 +22,10 @@ export function parseRelease(product, release) {
   }
   return {version,url:Object.values(files).find(Boolean)?.url||null,files};
 }
+// The page carries a release's notes from the day it is prepared; 22:00 publishes the release. Only notes of public
+// versions show, at most two, newest first.
+export function compareVersions(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;}
+export function publishedNotes(versions,latest,limit=2){const shown=new Set(versions.filter(v=>compareVersions(v,latest)<=0).slice(0,limit));return versions.map(v=>shown.has(v));}
 function readCache(storage,key){try{const cached=JSON.parse(storage?.getItem(key)||'null');return cached&&Date.now()-cached.at<CACHE_MS?cached.value:null;}catch{return null;}}
 function writeCache(storage,key,value){try{storage?.setItem(key,JSON.stringify({at:Date.now(),value}));}catch{}}
 export async function latestRelease(product, fetcher=fetch, {storage=globalThis.localStorage,force=false}={}) {

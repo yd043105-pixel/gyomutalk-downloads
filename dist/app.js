@@ -1,4 +1,4 @@
-import {latestRelease,releasesPage} from './releases.js';
+import {latestRelease,releasesPage,publishedNotes} from './releases.js';
 // Local Figma capture only; never load third-party design tools on the public page.
 if(location.hostname==='localhost'&&location.hash.startsWith('#figmacapture=')){const script=document.createElement('script');script.src='https://mcp.figma.com/mcp/html-to-design/capture.js';script.async=true;document.head.append(script);}
 
@@ -44,12 +44,19 @@ function renderRelease(product,release){
   status.append(release.state==='preparing'?'설치파일 준비 중':release.state==='empty'?'첫 공개 릴리즈 준비 중':'자동 확인 불가');
   action.append(link('릴리즈 확인 ↗',releasesPage(product),'button secondary'));
 }
+function showPublishedNotes(latest){
+  const blocks=[...document.querySelectorAll('.changes [data-version]')],shown=publishedNotes(blocks.map(b=>b.dataset.version),latest);
+  blocks.forEach((block,i)=>{block.hidden=!shown[i];});
+  const first=blocks.find(b=>!b.hidden);if(!first)return;
+  document.querySelector('#changes-heading span').textContent=`${first.dataset.version} · ${first.dataset.date}`;
+  document.querySelector('#hero-headline').textContent=first.dataset.headline;
+}
 let checking=false;
 async function checkReleases(force=false){
   if(checking)return;checking=true;const button=document.querySelector('#refresh-releases');button.disabled=true;
   document.querySelector('#release-check').textContent='GitHub 공개 릴리즈를 확인하고 있습니다.';
   const releases=await Promise.all(['server','windows','mac'].map(async product=>{let release;try{release=await latestRelease(product,fetch,{force});}catch{release={state:'unavailable'};}renderRelease(product,release);return release;}));
-  const windows=releases[1];if(windows.version)document.querySelector('#hero-version').textContent=`v${windows.version}`;
+  const windows=releases[1];if(windows.version){document.querySelector('#hero-version').textContent=`v${windows.version}`;showPublishedNotes(windows.version);}
   document.querySelector('#release-check').textContent=releases.some(r=>r.state==='unavailable')?'일부 릴리즈를 확인하지 못했습니다. GitHub 릴리즈 페이지에서 직접 확인해 주세요.':`확인 완료 · ${new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short'}).format(new Date())}`;
   checking=false;button.disabled=false;
 }

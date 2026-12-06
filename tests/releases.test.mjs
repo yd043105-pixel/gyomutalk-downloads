@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseRelease,latestRelease,CACHE_MS} from '../dist/releases.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseRelease,latestRelease,CACHE_MS,publishedNotes} from '../dist/releases.js';
 const base='https://github.com/yd043105-pixel/';
 const file=(repo,tag,name,size=100)=>({name,state:'uploaded',size,browser_download_url:`${base}${repo}/releases/download/${tag}/${name}`});
 const asset=file('gyomutalk-windows','v1.0.1','gyomutalk-windows-1.0.1-setup-win-x64.exe');
@@ -16,3 +16,4 @@ test('results are cached for ten minutes, failures are not cached, refresh bypas
   const failing=memory();await latestRelease('windows',async()=>({status:403,ok:false}),{storage:failing});assert.equal(failing.getItem('gyomutalk-release-windows'),null);
   const broken={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};assert.equal((await latestRelease('windows',ok,{storage:broken})).state,'ready');});
 test('invalid tag cannot inject content',()=>assert.equal(parseRelease('windows',{...release,tag_name:'<img src=x onerror=alert(1)>'}),null));
+test('notes of a release waiting for 22:00 stay hidden; two public ones show',()=>{assert.deepEqual(publishedNotes(['0.1.18','0.1.17','0.1.16'],'0.1.17'),[false,true,true]);assert.deepEqual(publishedNotes(['0.1.18','0.1.17','0.1.16'],'0.1.18'),[true,true,false]);assert.deepEqual(publishedNotes(['0.1.10','0.1.9'],'0.1.10'),[true,true]);});
