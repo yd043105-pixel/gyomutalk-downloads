@@ -11,8 +11,8 @@ function setupTabs(selector,onChange){
 }
 
 const guides={
-  admin:{file:'admin',label:'관리자',steps:[['도입 준비','학교 도입 절차를 확인하고 서버로 쓸 PC, 백업 장치, 운영 책임자를 정합니다.'],['서버 설치와 간편 설정','서버관리자용을 설치하고 학교 정보와 관리자 계정을 넣습니다. 인증서·접속 주소·교내 자동검색이 준비됩니다.'],['약관 확정과 교직원 등록','‘운영 점검’에서 약관·개인정보를 확정하고 교직원을 등록합니다. 교직원에게 로그인 이름과 초기 비밀번호를 알려 주고, 교사 PC에서 로그인과 메시지 전송을 시험합니다.']]},
-  teacher:{file:'teacher',label:'교직원',steps:[['교무톡 설치','관리자가 서버 준비를 마치면 Windows 사용자용 설치파일을 실행합니다.'],['서버 연결과 첫 로그인','‘교내 자동검색’으로 학교 서버를 찾거나 관리자가 알려 준 주소를 넣고, 연결 확인 코드가 같은지 봅니다. 본인 이름과 초기 비밀번호로 처음 로그인한 뒤 개인 비밀번호로 바꿉니다.'],['조직도에서 시작','받는 사람을 골라 메시지를 보내고, 받은 메시지의 할 일 제안과 파일 제출 요청을 확인합니다.']]}
+  admin:{file:'admin',label:'관리자',steps:[['도입 준비','학교 도입 절차를 확인하고 서버로 쓸 PC, 백업 장치, 운영 책임자를 정합니다.'],['서버 설치와 간편 설정','서버관리자용을 설치하고 학교 정보와 관리자 계정을 넣습니다. 인증서·접속 주소·교내 자동검색이 준비됩니다.'],['약관 확정과 교직원 등록','‘운영 점검’에서 약관·개인정보를 확정하고 교직원을 등록합니다. 등록할 때 사람마다 다른 초기 비밀번호가 만들어지니 ‘안내문 모두 복사’로 전하고, 교사 PC에서 로그인과 메시지 전송을 시험합니다.']]},
+  teacher:{file:'teacher',label:'교직원',steps:[['교무톡 설치','관리자가 서버 준비를 마치면 Windows 사용자용 설치파일을 실행합니다.'],['서버 연결과 첫 로그인','‘교내 자동검색’으로 학교 서버를 찾거나 관리자가 알려 준 주소를 넣고, 연결 확인 코드가 같은지 봅니다. 관리자에게 받은 로그인 이름과 초기 비밀번호로 처음 로그인해 개인 비밀번호를 정하면 바로 시작됩니다.'],['조직도에서 시작','받는 사람을 골라 메시지를 보내고, 받은 메시지의 할 일 제안과 파일 제출 요청을 확인합니다.']]}
 };
 function showGuide(key){
   const guide=guides[key];
@@ -20,7 +20,7 @@ function showGuide(key){
   const link=document.querySelector('#manual');link.href=`assets/manuals/${guide.file}.pdf`;link.textContent=`${guide.label} 설명서 PDF ↗`;
   document.querySelector('#guide-panel').setAttribute('aria-labelledby',`guide-${key}`);
 }
-setupTabs('[data-guide]',tab=>showGuide(tab.dataset.guide));showGuide('admin');
+setupTabs('[data-guide]',tab=>showGuide(tab.dataset.guide));showGuide('teacher');
 setupTabs('[data-feature]',tab=>{for(const panel of document.querySelectorAll('.tour-panel'))panel.hidden=panel.id!==tab.getAttribute('aria-controls');});
 
 const dialog=document.querySelector('#screenshot-dialog');
