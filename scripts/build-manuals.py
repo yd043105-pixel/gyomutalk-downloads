@@ -40,7 +40,7 @@ def footer(canvas, document):
     canvas.setFont('Korean', 8); canvas.setFillColor(HexColor('#5b6b80'))
     canvas.drawString(44, 28, f'교무톡 | 사용 안내 · {day}'); canvas.drawRightString(A4[0] - 44, 28, str(document.page))
 
-for name, web, needed in [('01_관리자_설치와운영', 'admin', '수강신청'), ('02_교직원_사용안내', 'teacher', '교체하지 않는 시간')]:
+for name, web, needed in [('01_관리자_설치와운영', 'admin', '특별활동 신청'), ('02_교직원_사용안내', 'teacher', '교체하지 않는 시간')]:
     text = (guides / f'{name}.md').read_text(encoding='utf-8').replace('\r\n', '\n')
     story = []
     for block in text.strip().split('\n\n'):
